@@ -1,345 +1,344 @@
-/* Importing Google fonts */
-@import url("https://fonts.googleapis.com/css2?family=Miniver&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap");
+    * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: "Poppins", sans-serif;
-}
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            min-height: 100vh;
+            margin: 0;
+            background: url('/assets/WhatsApp Image 2025-10-13 à 10.44.14_d8b621b3.jpg') no-repeat center center fixed;
+            background-size: cover;
+            background-attachment: fixed;
+        }
 
-body {
-  display:flex;
-  justify-content: center;
-  width: 100%;
-  height: 100vh;
-  background: url("/assets/WhatsApp Image 2025-10-13 à 10.44.14_d8b621b3.jpg") center / cover no-repeat;
-}
+        /* FORMULAIRE CACHÉ PAR DÉFAUT */
+        .form-all {
+            display: none;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            width: 100%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1001;
+        }
 
-header {
-  position: fixed;
-  width: 100%;
-  left: 0;
-  top: 0;
-  padding: 0 10px;
-}
+        /* OVERLAY VISIBLE QUAND FORMULAIRE OUVERT */
+        .blur-bg-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+            display: none; /* CHANGÉ: caché par défaut */
+            z-index: 1000;
+        }
 
-.navbar {
-  display: flex;
-  padding: 22px 0;
-  align-items: center;
-  max-width: 1200px;
-  margin: 0 auto;
-  justify-content: space-between;
-}
+        /* CORRECTION: La croix était cachée par le z-index */
+        .form-popup .close-btn {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            color: #717171;
+            cursor: pointer;
+            z-index: 1002; /* AJOUTÉ: pour être au-dessus */
+            font-size: 24px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s;
+        }
 
-.navbar .menu-btn {
-  display: none;
-  color: #fff;
-  cursor: pointer;
-  font-size: 1.5rem;
-}
+        .form-popup .close-btn:hover {
+            background: #40e0d0;
+            color: #333;
+        }
 
-.navbar .logo {
-  display: flex;
-  gap: 10px;
-  text-decoration: none;
-  align-items: center;
-}
+        /* Le reste de ton CSS inchangé */
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 25px;
+            background: none;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .navbar .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+        
+        .navbar .logo img {
+            width: 40px;
+            height: 40px;
+        }
+        
+        .navbar .logo h2 {
+            color: var(--white-color);
+            font-size: var(--font-size-xl);
+            font-weight: var(--font-weight-semibold);
+        }
+        
+        .navbar .links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+        
+        .navbar .links a {
+            color: var(--white-color);
+            font-size: var(--font-size-m);
+            font-weight: var(--font-weight-medium);
+            text-decoration: none;
+            transition: 0.3s ease;
+            padding: 8px 15px;
+            border-radius: var(--border-radius-m);
+        }
+        
+        .navbar .links a:hover {
+            background: #40e0d0;
+        }
+        
+        .navbar .login-btn {
+            background: var(--secondary-color);
+            color: var(--primary-color);
+            padding: 10px 25px;
+            border-radius: var(--border-radius-m);
+            font-weight: var(--font-weight-medium);
+            font-size: var(--font-size-m);
+            transition: 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .navbar .login-btn:hover {
+            background: #40e0d0;
+        }
+        
+        .navbar .menu-btn,
+        .navbar .links .close-btn {
+            display: none;
+            color: var(--white-color);
+            font-size: 28px;
+            cursor: pointer;
+        }
+        
+        /* Styles pour le menu mobile */
+        @media screen and (max-width: 900px) {
+            .navbar {
+                padding: 15px 20px;
+            }
+            
+            .navbar .menu-btn {
+                display: block;
+            }
+            
+            .navbar .links {
+                position: fixed;
+                top: 0;
+                left: -100%;
+                width: 300px;
+                height: 100vh;
+                background: var(--white-color);
+                flex-direction: column;
+                padding: 80px 30px 30px;
+                transition: left 0.3s ease;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            }
+            
+            .navbar .links.show-menu {
+                left: 0;
+            }
+            
+            .navbar .links .close-btn {
+                display: block;
+                position: absolute;
+                top: 20px;
+                right: 20px;
+                color: var(--dark-color);
+            }
+            
+            .navbar .links a {
+                color: var(--dark-color);
+                width: 100%;
+                text-align: center;
+                padding: 15px;
+                font-size: var(--font-size-l);
+            }
+            
+            .navbar .links a:hover {
+                background: #40e0d0;
+            }
+            
+            .navbar .login-btn {
+                display: none;
+            }
+        }
+        
+        .form-popup .form-box {
+            display: flex;
+        }
 
-.navbar .logo img {
-  width: 40px;
-  border-radius: 50%;
-}
+        .form-box .form-details {
+            max-width: 330px;
+            width: 100%;
+            display: flex;
+            padding: 0 20px;
+            text-align: center;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
 
-.navbar .logo h2 {
-  color: #000;
-  font-size: 1.7rem;
-  font-weight: 600;
-}
+        .login .form-details {
+            background: url("/assets/Screenshot_2025-08-18-18-22-24-417_com.google.android.googlequicksearchbox~2.jpg");
+            background-size: cover;
+            background-position: center;
+        }
 
-.navbar .links {
-  display: flex;
-  list-style: none;
-  gap: 35px;
-}
+        .signup .form-details {
+            background: url("/assets/Screenshot_2025-08-18-18-22-24-417_com.google.android.googlequicksearchbox~2.jpg");
+            background-size: cover;
+            background-position: center;
+        }
 
-/* FIX : .liks → .links */
-.navbar .links .X-btn {
-  display: none;
-  color: #000;
-  cursor: pointer;
-  position: absolute;
-  right: 20px;
-  top: 20px;
-  font-size: 1.5rem;
-}
+        .form-content {
+            width: 60%;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            background-color: #fff;
+        }
 
-.navbar .links a {
-  color: #000;
-  text-decoration: none;
-  font-size: 1.1rem;
-  font-weight: 500;
-  padding: 10px;
-  border-radius: 50px;
-}
+        .form-content h2 {
+            width: 100%;
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+        }
 
-.navbar .links a:hover {
-  background-color: #40e0d0;
-}
+        form .input-field {
+            height: 50px;
+            width: 100%;
+            margin-top: 20px;
+            position: relative;
+            width: 100%;
+            text-align: left;
+        }
 
-.navbar .login-btn {
-  border: none;
-  outline: none;
-  color: #0e5b9e;
-  font-size: 1rem;
-  font-weight: 600;
-  padding: 10px 18px;
-  border-radius: 3px;
-  cursor: pointer;
-  background: #40e0d0;
-  position: relative;
-}
+        form .input-field input {
+            width: 100%;
+            height: 100%;
+            outline: none;
+            padding: 0 15px;
+            font-size: 0.95rem;
+            border-radius: 3px;
+            border: 1px solid #717171;
+        }
 
-.blur-bg-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  pointer-events: none;
-  backdrop-filter: blur(5px);
-  transition: 0.1s ease;
-}
+        .input-field input:focus {
+            border-color: #40e0d0;
+        }
 
-.show-popup .blur-bg-overlay {
-  opacity: 1;
-  pointer-events: auto;
-}
+        .input-field input:is(:focus, :valid) {
+            padding: 16px 15px 0;
+        }
 
-.form-all {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 100vh;
-}
+        form .input-field label {
+            position: absolute;
+            top: 50%;
+            left: 15px;
+            color: #717171;
+            pointer-events: none;
+            transform: translateY(-50%);
+            transition: 0.2s ease;
+        }
 
-.form-popup {
-  max-width: 720px;
-  opacity: 0;
-  pointer-events: none;
-  background: #fff;
-  border: 2px solid #fff;
-  transform: translate(-50%, -100%); /* FIX */
-  position: relative;
-}
+        .input-field input:is(:focus, :valid) ~ label {
+            color: #40e0d0;
+            font-size: 0.75rem;
+            transform: translateY(-120%);
+        }
 
-.show-popup .form-popup {
-  opacity: 1;
-  pointer-events: auto;
-  transform: translate(-50%, -50%);
-  transition: transform 0.3s ease, opacity 0.1s;
-}
+        .form-box a {
+            color: #40e0d0;
+            text-decoration: none;
+        }
 
-.form-popup .close-btn {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  color: #717171;
-  cursor: pointer;
-}
+        .form-box a:hover {
+            text-decoration: underline;
+        }
 
-.form-popup .form-box {
-  display: flex;
-}
+        .form-box :where(.forgot-pass, .policy-text) {
+            display: inline-flex;
+            margin-top: 14px;
+            font-size: 0.95rem;
+        }
 
-.form-box .form-details {
-  max-width: 330px;
-  width: 100%;
-  display: flex;
-  padding: 0 20px;
-  text-align: center;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-}
+        form button {
+            width: 100%;
+            outline: none;
+            border: none;
+            font-size: 1rem;
+            font-weight: 600;
+            padding: 14px 0;
+            border-radius: 3px;
+            margin: 25px 0;
+            color: #fff;
+            cursor: pointer;
+            background: #40e0d0;
+            transition: 0.2s ease;
+        }
 
-.login .form-details,
-.signup .form-details {
-  background: url("/assets/Screenshot_2025-08-18-18-22-24-417_com.google.android.googlequicksearchbox~2.jpg");
-  background-size: cover;
-  background-position: center;
-}
+        form button:hover {
+            background: #0e5b9e;
+        }
 
-.form-box h2 {
-  text-align: center;
-  margin-bottom: 30px;
-}
+        .form-box .bottom-link {
+            text-align: center;
+        }
 
-.form-box .form-content {
-  width: 100%;
-  padding: 35px;
-}
+        .form-popup .signup {
+            display: none;
+        }
 
-form .input-field {
-  height: 50px;
-  width: 100%;
-  margin-top: 20px;
-  position: relative;
-}
+        .signup .policy-text {
+            display: flex;
+            align-items: center;
+        }
 
-form .input-field input {
-  width: 100%;
-  height: 100%;
-  outline: none;
-  padding: 0 15px;
-  font-size: 0.95rem;
-  border-radius: 3px;
-  border: 1px solid #717171;
-}
+        .signup .policy-text input {
+            width: 14px;
+            height: 14px;
+            margin-right: 7px;
+        }
 
-.input-field input:focus {
-  border-color: #40e0d0;
-}
-
-.input-field input:is(:focus, :valid) {
-  padding: 16px 15px 0;
-}
-
-form .input-field label {
-  position: absolute;
-  top: 50%;
-  left: 15px;
-  color: #717171;
-  pointer-events: none;
-  transform: translateY(-50%);
-  transition: 0.2s ease;
-}
-
-.input-field input:is(:focus, :valid) ~ label {
-  color: #40e0d0;
-  font-size: 0.75rem;
-  transform: translateY(-120%);
-}
-
-.form-box a {
-  color: #40e0d0;
-  text-decoration: none;
-}
-
-.form-box a:hover {
-  text-decoration: underline;
-}
-
-.form-box :where(.forgot-pass, .policy-text) {
-  display: inline-flex;
-  margin-top: 14px;
-  font-size: 0.95rem;
-}
-
-form button {
-  width: 100%;
-  outline: none;
-  border: none;
-  font-size: 1rem;
-  font-weight: 600;
-  padding: 14px 0;
-  border-radius: 3px;
-  margin: 25px 0;
-  color: #fff;
-  cursor: pointer;
-  background: #40e0d0;
-  transition: 0.2s ease;
-}
-
-form button:hover {
-  background: #0e5b9e;
-}
-
-.form-box .bottom-link {
-  text-align: center;
-}
-
-/* FIX logique : sélection correcte des containers sign-up */
-.form-popup .signup,
-.form-popup.show-signup .login {
-  display: none;
-}
-
-.form-popup.show-signup .signup {
-  display: flex;
-}
-
-.signup .policy-text {
-  display: flex;
-  align-items: center;
-}
-
-.signup .policy-text input {
-  width: 14px;
-  height: 14px;
-  margin-right: 7px;
-}
-
-@media (max-width: 950px) {
-  .navbar :is(.menu-btn, .links .close-btn) {
-    display: block;
-  }
-
-  .navbar {
-    padding: 15px 0;
-  }
-
-  .navbar .logo img {
-    display: none;
-  }
-
-  .navbar .logo h2 {
-    font-size: 1.4rem;
-  }
-
-  .navbar .links {
-    position: fixed;
-    left: -100%;
-    top: 0;
-    width: 100%;
-    height: 100vh;
-    display: block;
-    padding-top: 60px;
-    text-align: center;
-    background: #fff;
-    transition: 0.2s ease;
-  }
-
-  /* FIX : .links .show-menu → .links.show-menu */
-  .navbar .links.show-menu {
-    left: 0;
-  }
-
-  .navbar .links a {
-    color: #000;
-    display: inline-flex;
-    margin: 20px 0;
-  }
-
-  .navbar .login-btn {
-    font-size: 0.9rem;
-    padding: 7px 10px;
-  }
-}
-
-@media (max-width: 760px) {
-  .form-popup {
-    width: 95%;
-  }
-
-  .form-box .form-details {
-    display: none;
-  }
-
-  .form-box .form-content {
-    padding: 30px 20px;
-  }
-}
-
+        .form-popup {
+            position: relative;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            width: 800px;
+            max-width: 90%;
+        }
