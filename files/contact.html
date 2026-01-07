@@ -3,35 +3,82 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="style-contact.css">
+    <title>Contact</title>
+
+    <link rel="stylesheet" href="./styles/style-contact.css">
+    <link 
+        rel="stylesheet"
+        href="https://cdn-uicons.flaticon.com/2.1.0/uicons-regular-rounded/css/uicons-regular-rounded.css"
+    >
 </head>
+
 <body>
-     <header>
-        <nav class="navbar">
-            <h1>Contactez-nous</h1>
-            <h2>Des questions ou des remarques ? &Eacutecrivez-nous simplement un message !</h2>
-        </nav>
-     </header>
-        <div class="input-field">
-            <form action="#">
-                <input type="text" placeholder=" " required />
-                    <label>E-mail</label>
-        </div>
-        <div class="input-field">
-                <input type="text" />
-                <label>Name</label>
-        </div>
-     </form>
+
+    <a href="/files/home.html" class="back-home">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M19 12H5M12 19l-7-7 7-7"/>
+    </svg>
+</a>
+
+<header>
+    <nav class="navbar">
+        <h1>Contactez-nous</h1>
+        <h2>Des questions ou des remarques ? &Eacute;crivez-nous simplement un message !</h2>
+    </nav>
+</header>
+
+<form action="#">
+    <div class="input-field">
+        <input type="text" id="email" required placeholder=" ">
+        <label for="email">E-mail</label>
+    </div>
+
+    <div class="input-field">
+        <input type="text" id="name" required placeholder=" ">
+        <label for="name">Name</label>
+    </div>
+
+    <button type="submit" class="submit-btn">
+    <i class="fi fi-rr-paper-plane"></i>
+    SOUMETTRE
+</button>
+
+</form>
 
 <footer>
+    
     <ul class="links">
-        <b>
-                <li><a href="#">E-mail</a></li>
-                <li><a href="#">T&eacutel&eacutephone</a></li>
-                <li><a href="#">Localisation</a></li>
-        </b>
-            </ul>
+        <li>
+            <span class="footer-icon">
+                <i class="fi fi-rr-envelope"></i>
+            </span>
+            <a href="#">E-mail</a>
+            <p class="footer-content">cathalie91@gmail.com</p>
+        </li>
+
+        <li>
+            <span class="footer-icon">
+                <i class="fi fi-rr-phone-call"></i>
+            </span>
+            <a href="#">Téléphone</a>
+            <p class="footer-content">
+                0342830927<br>
+                0328399115
+            </p>
+        </li>
+
+        <li>
+            <span class="footer-icon">
+                <i class="fi fi-rr-marker"></i>
+            </span>
+            <a href="#">Localisation</a>
+            <p class="footer-content">
+                Toliara, Madagascar<br>
+                Antananarivo, Madagascar
+            </p>
+        </li>
+    </ul>
+
 </footer>
 
 </body>

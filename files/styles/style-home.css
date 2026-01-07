@@ -5,6 +5,16 @@
             font-family: "Poppins", sans-serif;
         }
 
+        #homeSection p {
+           position: fixed;
+           top: 50%;
+           left: 50%;
+           transform: translate(-50%, -50%);
+           color: white;
+           text-align: center;
+           background: none;
+        }
+
         body {
             display: flex;
             justify-content: center;
@@ -12,7 +22,7 @@
             width: 100%;
             min-height: 100vh;
             margin: 0;
-            background: url('/assets/WhatsApp Image 2025-10-13 à 10.44.14_d8b621b3.jpg') no-repeat center center fixed;
+            background: url('/assets/izla-hotel.jpg') no-repeat center center fixed;
             background-size: cover;
             background-attachment: fixed;
         }
