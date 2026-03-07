@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Service Client</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@48,400,0,0"/>
+    <link rel="stylesheet" href="/chat_app/templates/server.css">
+</head>
+<body>
+<main>
+    <div class="app-container">
+        <!-- SIDEBAR (À GAUCHE) -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2>Service Client</h2>
+                <p>Liste de discussion</p>
+            </div>
+            
+            <!-- Barre de recherche DANS la sidebar -->
+            <div class="search-box">
+                <input type="text" placeholder="Rechercher une conversation...">
+                <span class="material-symbols-rounded search-icon"></span>
+            </div>
+            
+            <!-- Liste des conversations -->
+            <div class="chat-list" id="chat-list">
+                <!-- Les conversations s'ajouteront ici dynamiquement -->
+            </div>
+        </div>
+
+        <!-- CHAT CONTAINER (À DROITE) -->
+        <div class="chat-container">
+            <!-- Zone des messages -->
+            <div class="server-body" id="messages-area">
+                <!-- Les messages apparaîtront ici -->
+            </div>
+
+            <!-- Footer (zone de saisie) -->
+            <div class="chat-footer">
+                <form action="#" class="chat-form">
+                    <textarea placeholder="Message..." class="message-input" required></textarea>
+                    <div class="chat-controls">
+                        <button type="button" class="material-symbols-rounded">sentiment_satisfied</button>
+                        <button type="button" class="material-symbols-rounded">attach_file</button>
+                        <button type="submit" id="send-message" class="material-symbols-rounded">send</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script src="/chat_app/templates/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,425 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Inter", sans-serif;  
+}
+
+body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background: linear-gradient(#eeeffe, #c7e3ff);
+}
+
+/* Zone des messages - VERSION ORIGINALE (non touchée) */
+.server-body {
+    padding: 25px 22px;
+    display: block;
+    gap: 20px;
+    padding: 12px 16px;
+    margin-bottom: 82px;
+    overflow-y: auto;
+    flex-direction: column;
+}
+
+.server-body .bot-message {
+    display: flex;
+    justify-content: flex-start;
+    width: 100%;
+}
+
+/* Messages du server */
+.server-body .bot-message .message-text {
+    background: #c7e3ff;
+    border-radius: 13px 13px 13px 3px;
+    padding: 12px 16px;
+    display: block;
+    max-width: 500px;
+    margin-right: auto;
+    margin-left: 20px;
+}
+
+.server-body .user-message {
+    display: flex;
+    justify-content: flex-end;  /* Pousse le contenu à droite */
+    width: 100%;
+}
+
+/* Messages de l'utilisateur */
+.server-body .user-message .message-text {
+    color: #fff;
+    background: #2370bd;
+    border-radius: 13px 13px 3px 13px;
+    padding: 12px 16px;
+    max-width: 500px;
+    height: 40px;
+    margin-left: auto;
+    margin-right: 20px; 
+}
+
+/* Thinking indicator - CORRIGÉ (dans une bulle) */
+.server-body .bot-message .thinking-indicator {
+    display: flex;
+    gap: 4px;
+    padding: 16px;  /* REMPLACE padding-block: 15px par padding uniforme */
+    background: #c7e3ff;  /* Même couleur que les bulles */
+    border-radius: 18px 18px 18px 4px;  /* Même forme que les bulles */
+    width: fit-content;
+    margin-left: 10px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+/* Points du thinking indicator */
+.server-body .bot-message .thinking-indicator .dot {
+    height: 8px;
+    width: 8px;
+    border-radius: 50%;
+    background: #2370bd;
+    animation: dotBounce 1.2s infinite ease-in-out;
+}
+
+.server-body .bot-message .thinking-indicator .dot:nth-child(1) {
+    animation-delay: -0.32s;
+}
+
+.server-body .bot-message .thinking-indicator .dot:nth-child(2) {
+    animation-delay: -0.16s;
+}
+
+.server-body .bot-message .thinking-indicator .dot:nth-child(3) {
+    animation-delay: 0s;
+}
+
+/* Animation des points */
+@keyframes dotBounce {
+    0%, 80%, 100% {
+        transform: translateY(0);
+        opacity: 0.5;
+    }
+    40% {
+        transform: translateY(-8px);
+        opacity: 1;
+        background: #1a5a9c;
+    }
+}
+
+/* Animation des points */
+@keyframes dotBounce {
+    0%, 80%, 100% {
+        transform: translateY(0);
+        opacity: 0.5;
+    }
+    40% {
+        transform: translateY(-12px);
+        opacity: 1;
+        background: #1a5a9c;
+    }
+}
+
+/* Footer / Zone de saisie - VERSION ORIGINALE (non touchée) */
+.chat-footer {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    background: #fff;
+    padding: 15px 22px 20px;
+}
+
+.chat-footer .chat-form {
+    display: flex;
+    align-items: center;
+    background: #fff;
+    border-radius: 32px;
+    outline: 1px solid #cccce5;
+}
+
+.chat-footer .chat-form:focus-within {
+    outline: 2px solid #2370bd;
+}
+
+.chat-form .message-input {
+    border: none;
+    outline: none;
+    height: 47px;
+    width: 100%;
+    resize: none;
+    font-size: 0.95rem;
+    padding: 14px 0 13px 18px;
+    border-radius: inherit;
+}
+
+.chat-form .chat-controls {
+    display: flex;
+    height: 47px;
+    gap: 3px;
+    align-items: center;
+    align-self: flex-end;
+    padding-right: 6px;
+}
+
+.chat-form .chat-controls button {
+    height: 35px;
+    width: 35px;
+    border: none;
+    font-size: 1.15rem;
+    cursor: pointer;
+    color: #2370bd;
+    background: none;
+    border-radius: 50%;
+    transition: 0.2s ease;
+}
+
+.chat-form .chat-controls #send-message {
+    color: #fff;
+    display: none;
+    background: #2370bd;
+}
+
+.chat-form .message-input:valid ~ .chat-controls #send-message {
+    display: block;
+}
+
+.chat-form .chat-controls #send-message:hover {
+    background: #14385c;
+}
+
+.chat-form .chat-controls button:hover {
+    background: #d4e7fd;
+}
+
+/* Profil réception */
+.reception-profile {
+    padding: 20px;
+}
+
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.profile-avatar {
+    width: 60px;
+    height: 60px;
+    background: #2370bd;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+}
+
+.profile-info h3 {
+    color: #2d3748;
+    margin-bottom: 5px;
+    font-size: 1.1rem;
+}
+
+.status.online {
+    color: #48bb78;
+    font-size: 0.9rem;
+}
+
+.profile-details {
+    background: #f1f5f9;
+    padding: 15px;
+    border-radius: 16px;
+    margin-bottom: 20px;
+}
+
+.detail-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    color: #4a5568;
+    font-size: 0.9rem;
+}
+
+.detail-icon {
+    font-size: 1.1rem;
+    width: 24px;
+}
+
+.profile-message {
+    background: #e8f4ff;
+    padding: 15px;
+    border-radius: 16px;
+    margin-bottom: 20px;
+    color: #2370bd;
+    font-style: italic;
+    text-align: center;
+    font-size: 0.95rem;
+}
+
+.quick-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.quick-action {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    background: white;
+    border: 1px solid #e9ecef;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.2s;
+    width: 100%;
+    color: #4a5568;
+}
+
+.quick-action:hover {
+    background: #2370bd;
+    color: white;
+    border-color: #2370bd;
+}
+
+.quick-action .material-symbols-rounded {
+    font-size: 1.2rem;
+}
+
+/* ========== LAYOUT PRINCIPAL (AJOUTÉ SANS TOUCHER AU RESTE) ========== */
+.app-container {
+    display: flex;
+    width: 1300px;
+    max-width: 95%;
+    height: 700px;  /* LÉGÈREMENT PLUS GRAND */
+    background: white;
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+.sidebar {
+    width: 350px;
+    background: #f8faff;
+    border-right: 1px solid #e9ecef;
+    overflow-y: auto;
+    height: 100%;
+}
+
+.chat-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: white;
+    height: 100%;
+}
+
+/* REDÉFINITION DE .server-body POUR LE NOUVEAU CONTEXTE */
+.chat-main .server-body {
+    flex: 1;
+    padding: 25px 22px;
+    display: flex;
+    gap: 20px;
+    overflow-y: auto;
+    flex-direction: column;
+    background: #f8faff;
+    height: auto;
+    margin-bottom: 0;
+    min-height: 0;
+}
+
+/* REDÉFINITION DE .chat-footer POUR LE NOUVEAU CONTEXTE */
+.chat-main .chat-footer {
+    position: relative;
+    bottom: auto;
+    width: auto;
+    background: #fff;
+    padding: 15px 22px 20px;
+    border-top: 1px solid #e9ecef;
+    flex-shrink: 0;
+}
+
+/* Scrollbar pour la sidebar */
+.sidebar::-webkit-scrollbar {
+    width: 4px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+    background: #cbd5e0;
+    border-radius: 2px;
+}
+
+/* Scrollbar pour les messages */
+.chat-main .server-body::-webkit-scrollbar {
+    width: 4px;
+}
+
+.chat-main .server-body::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.chat-main .server-body::-webkit-scrollbar-thumb {
+    background: #cbd5e0;
+    border-radius: 2px;
+}
+
+/* ================== EMOJI PICKER ================== */
+.emoji-picker-container {
+    position: absolute;
+    bottom: 60px;
+    right: 0;
+    z-index: 1000;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    overflow: hidden;
+}
+
+/* Pour positionner correctement le conteneur */
+.chat-controls {
+    position: relative;
+}
+
+/* ================== EMOJI PICKER ================== */
+.emoji-picker-container {
+    position: absolute;
+    bottom: 60px;
+    right: 0;
+    z-index: 10000;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    overflow: hidden;
+    min-width: 350px;
+}
+
+/* Pour positionner correctement le conteneur */
+.chat-controls {
+    position: relative;
+}
+
+/* ================== EMOJI PICKER ================== */
+.emoji-picker-container {
+    position: absolute;
+    bottom: 60px;
+    right: 0;
+    z-index: 10000;
+}
+
+.chat-controls {
+    position: relative;
+}
+
+/* Style du picker */
+.emoji-mart {
+    border: none !important;
+    border-radius: 12px !important;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2) !important;
+    width: 350px !important;
+}
